@@ -10,105 +10,148 @@
 <meta property="og:description" content="Autoevaluare în 18 întrebări și model de Registru al sistemelor AI, pentru pregătirea evaluării ANMCS din ciclul III.">
 <meta property="og:type" content="website">
 <style>
-:root{--ink:#173c42;--teal:#067f83;--paper:#fffdf9;--muted:#52676b;--line:#dde7e4;--sand:#f3efe8}
+:root{--ink:#173c42;--teal:#067f83;--paper:#fffdf9;--muted:#5b6e72;--line:#e3ebe8;--sand:#f5f1ea}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:var(--teal)}
-.wrap{max-width:1100px;margin:auto;padding-inline:6%}
-.top{border-bottom:1px solid var(--line);background:#fff}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:16px;flex-wrap:wrap}
+.wrap{max-width:1040px;margin:auto;padding-inline:7%}
+.narrow{max-width:720px;margin-inline:auto}
+.center{text-align:center}
+
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px;flex-wrap:wrap}
 .brand{font-size:22px;font-weight:600;letter-spacing:-1px;color:var(--ink);text-decoration:none}
 .brand span{color:var(--teal)}
 .top nav a{font-size:14px;text-decoration:none}
-.hero{padding-block:64px 48px;background:radial-gradient(ellipse at 92% 20%,#9cddd580,transparent 45%),radial-gradient(ellipse at 64% 95%,#ffd6ab70,transparent 43%),var(--paper)}
-.kicker{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px}
-h1{font:400 clamp(32px,4.4vw,50px)/1.15 Georgia,serif;letter-spacing:-1px;max-width:780px}
-h1 em{color:var(--teal);font-style:normal}
-.lead{max-width:680px;margin-top:22px;color:var(--muted);font-size:18px;line-height:1.75}
-.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid #d6e3dc;color:var(--muted);font-size:13px}
-.section{padding-block:56px}
-h2{font:400 clamp(26px,3vw,34px)/1.25 Georgia,serif;letter-spacing:-.5px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.req{list-style:none;padding:0;margin:20px 0 0}
-.req li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-.req li b{display:block;color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.5px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:0 8px 25px #173c420a}
-.card h3{font:400 23px/1.35 Georgia,serif;margin-bottom:10px}
-.card>p{color:var(--muted);font-size:15px}
-.kit{list-style:none;padding:0;margin:18px 0 0}
-.kit li{padding:10px 0 10px 28px;position:relative;font-size:15px}
-.kit li:before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:3px;background:var(--teal)}
-.form-band{background:var(--sand);border-block:1px solid #e7e1d8}
-form{display:grid;gap:14px;margin-top:20px}
-label{font-size:14px;font-weight:600}
-input[type=text],input[type=email]{width:100%;margin-top:6px;padding:11px 12px;border:1px solid #c9d6d2;border-radius:6px;font:inherit;font-size:15px;font-weight:400;background:#fff}
-input:focus{outline:2px solid var(--teal);outline-offset:1px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--muted)}
-.check input{margin-top:4px;flex-shrink:0}
-.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--teal);color:#fff;border:0;padding:13px 22px;border-radius:6px;font:600 15px Arial,sans-serif;cursor:pointer;text-decoration:none}
+
+.kicker{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:22px}
+h1{font:400 clamp(34px,4.6vw,54px)/1.22 Georgia,"Times New Roman",serif;letter-spacing:-.8px}
+h1 em{color:var(--teal);font-style:italic}
+h2{font:400 clamp(28px,3.2vw,38px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:-.4px}
+h3{font:400 23px/1.4 Georgia,"Times New Roman",serif}
+.rule{width:56px;height:1px;background:#b88448;margin:30px auto 0;border:0}
+
+.hero{padding-block:110px 96px;background:radial-gradient(ellipse at 88% 10%,#9cddd566,transparent 45%),radial-gradient(ellipse at 12% 100%,#ffd6ab55,transparent 45%),var(--paper)}
+.hero h1{max-width:860px;margin:auto}
+.lead{max-width:640px;margin:34px auto 0;color:var(--muted);font-size:19px;line-height:1.9}
+.hero .button{margin-top:44px}
+.facts{display:flex;justify-content:center;gap:14px 40px;flex-wrap:wrap;margin-top:64px;color:var(--muted);font-size:13px;letter-spacing:.3px}
+.facts span{display:flex;align-items:center;gap:10px}
+.facts span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+.section{padding-block:104px}
+.intro{margin-bottom:60px}
+.intro p{color:var(--muted);margin-top:24px}
+.intro p.kicker{color:var(--teal);margin-top:0}
+.offer .intro p.kicker{color:#7fd6cf}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:40px 38px;box-shadow:0 12px 34px #173c420a}
+.card .code{font-size:12px;letter-spacing:1.6px;color:var(--teal);font-weight:600;margin-bottom:14px}
+.card h3{margin-bottom:16px}
+.card p{color:var(--muted);font-size:16px;line-height:1.85}
+.callout{max-width:720px;margin:48px auto 0;padding:24px 30px;border-left:2px solid #b88448;background:#fff;color:var(--muted);font-size:16px}
+.callout b{color:var(--ink)}
+
+.band{background:var(--sand);border-block:1px solid #ebe5dc}
+.formcard{max-width:560px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:48px 44px;box-shadow:0 14px 40px #173c420d}
+form{display:grid;gap:22px}
+label{font-size:14px;font-weight:600;letter-spacing:.2px}
+input[type=text],input[type=email]{width:100%;margin-top:9px;padding:14px 15px;border:1px solid #cfdbd7;border-radius:8px;font:400 16px Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+input::placeholder{color:#9aabaf}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.7;color:var(--muted);letter-spacing:0}
+.check input{margin-top:5px;flex-shrink:0;width:16px;height:16px;accent-color:var(--teal)}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--teal);color:#fff;border:0;padding:16px 30px;border-radius:8px;font:600 15px Arial,Helvetica,sans-serif;letter-spacing:.3px;cursor:pointer;text-decoration:none;transition:background .2s}
 .button:hover{background:#086b70}
 .button[disabled]{opacity:.6;cursor:wait}
-.note{font-size:12px;color:#697982;margin-top:12px}
+form .button{width:100%;margin-top:8px}
+.note{font-size:13px;color:#7a8a8e;margin-top:26px;text-align:center;line-height:1.7}
 .err{color:#a3271b;font-size:14px;display:none}
-.done{display:none}
+.done{display:none;text-align:center}
 .done.show{display:block}
+.done p{color:var(--muted);margin:16px 0 32px}
+
 .offer{background:#173c42;color:#fff}
+.offer .kicker{color:#7fd6cf}
 .offer h2{color:#fff}
-.offer p{color:#c3dad7;max-width:640px}
-.offer ul{color:#c3dad7;margin:18px 0 26px;padding-left:20px}
-.offer li{margin-bottom:8px}
-.offer .button{background:#fff;color:var(--ink)}
-.author{display:flex;gap:18px;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid #ffffff2b;font-size:14px;color:#c3dad7}
-footer{padding-block:28px;font-size:12px;color:#697982}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-block:40px 32px}.section{padding-block:40px}}
+.offer .intro p{color:#c3dad7}
+.offer ul{list-style:none;padding:0;margin:0 auto;max-width:680px}
+.offer li{padding:20px 0 20px 34px;border-top:1px solid #ffffff1f;color:#d5e6e3;position:relative}
+.offer li:last-child{border-bottom:1px solid #ffffff1f}
+.offer li:before{content:"";position:absolute;left:0;top:33px;width:14px;height:1px;background:#7fd6cf}
+.offer .button{background:#fff;color:var(--ink);margin-top:52px}
+.offer .button:hover{background:#e9f3f1}
+.author{margin-top:72px;color:#a9c4c0;font-size:14px;line-height:1.9}
+.author b{display:block;color:#fff;font:400 19px Georgia,serif;margin-bottom:6px}
+
+footer{padding-block:40px;font-size:12px;line-height:1.8;color:#7a8a8e;text-align:center}
+a:focus-visible,.button:focus-visible{outline:2px solid #b88448;outline-offset:4px}
+@media(max-width:760px){
+  body{font-size:16px}
+  .hero{padding-block:64px 56px}
+  .section{padding-block:68px}
+  .two{grid-template-columns:1fr;gap:22px}
+  .card{padding:30px 26px}
+  .formcard{padding:34px 24px}
+  .lead{font-size:17px}
+  .intro{margin-bottom:40px}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="https://www.evotrainhub.com/">Evo<span>TrainHub</span></a><nav><a href="https://www.evotrainhub.com/servicii">Servicii pentru organizații ↗</a></nav></div></header>
 
-<section class="hero"><div class="wrap">
+<section class="hero center"><div class="wrap">
 <p class="kicker">Resursă gratuită pentru spitale · ANMCS ciclul III</p>
-<h1>Standardul 01.11 cere evidența sistemelor de <em>inteligență artificială</em>. Știți ce folosește personalul dumneavoastră?</h1>
-<p class="lead">Ediția a III-a a standardelor ANMCS introduce cerințe noi privind riscurile digitale și utilizarea AI în spitale. Kitul gratuit vă ajută să vedeți în 20 de minute unde vă aflați și ce lipsește înainte de evaluare.</p>
+<h1>Standardul 01.11 cere evidența sistemelor de <em>inteligență artificială</em>.</h1>
+<p class="lead">Știți ce instrumente AI folosește personalul spitalului dumneavoastră? Kitul gratuit vă arată în 20 de minute unde vă aflați și ce lipsește înainte de evaluarea ANMCS.</p>
+<a class="button" href="#descarcare">Primesc kitul gratuit</a>
 <div class="facts"><span>Ordinul ANMCS nr. 139/2026</span><span>Spitale publice și private</span><span>Format Excel, editabil</span></div>
 </div></section>
 
-<section class="section"><div class="wrap grid">
-<div>
+<section class="section"><div class="wrap">
+<div class="intro center narrow">
 <p class="kicker">Ce cere standardul</p>
-<h2>Opt cerințe, două criterii</h2>
-<p style="color:var(--muted)">Standardul 01.11 tratează împreună riscurile informaționale și digitale și sistemele de inteligență artificială, astfel încât activitatea clinică să poată continua în siguranță.</p>
-<ul class="req">
-<li><b>01.11.01 · Riscuri digitale</b>Inventarul sistemelor digitale, evaluarea înainte de introducerea unui sistem nou, protecția informațiilor, continuitatea îngrijirilor și impactul etic și asupra confidențialității.</li>
-<li><b>01.11.02 · Inteligență artificială</b>Evidența sistemelor AI clinice și administrative, cu scopul declarat, supravegherea umană a deciziei clinice, monitorizarea bias-urilor și alternative non-digitale pentru pacienți.</li>
-</ul>
+<h2>Opt cerințe, grupate în două criterii</h2>
+<p>Standardul 01.11 tratează împreună riscurile digitale și sistemele de inteligență artificială, astfel încât activitatea clinică să poată continua în siguranță.</p>
+<hr class="rule">
 </div>
-<div class="card">
-<h3>Ce primiți în kit</h3>
-<p>Un fișier Excel cu două foi, gata de completat de structura de management al calității.</p>
-<ul class="kit">
-<li><b>Autoevaluare 01.11:</b> 18 întrebări de verificare pentru toate cele 8 cerințe, cu punctaj și grad de pregătire calculate automat.</li>
-<li><b>Registrul sistemelor AI:</b> model pentru cerința 01.11.02.01, cu 13 coloane și exemple completate pentru un sistem clinic și unul administrativ.</li>
-</ul>
-<p class="note">Atenție: cerința include și instrumentele AI folosite în activitatea administrativă, inclusiv asistenții generativi folosiți de personal.</p>
+<div class="two">
+<div class="card"><p class="code">CRITERIUL 01.11.01</p><h3>Riscuri informaționale și digitale</h3><p>Inventarul sistemelor digitale folosite în îngrijire, evaluarea înainte de introducerea unui sistem nou, protecția informațiilor, continuitatea îngrijirilor și impactul etic și asupra confidențialității.</p></div>
+<div class="card"><p class="code">CRITERIUL 01.11.02</p><h3>Inteligență artificială</h3><p>Evidența sistemelor AI clinice și administrative, cu scopul declarat, supravegherea umană a deciziei clinice, monitorizarea bias-urilor și alternative non-digitale pentru pacienți.</p></div>
 </div>
 </div></section>
 
-<section class="section form-band" id="descarcare"><div class="wrap grid">
-<div>
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="intro center narrow">
+<p class="kicker">Ce primiți</p>
+<h2>Un fișier Excel cu două instrumente</h2>
+<p>Gata de completat de structura de management al calității, fără pregătire suplimentară.</p>
+<hr class="rule">
+</div>
+<div class="two">
+<div class="card"><p class="code">FOAIA 1</p><h3>Autoevaluare 01.11</h3><p>18 întrebări de verificare pentru toate cele opt cerințe. Punctajul și gradul de pregătire se calculează automat, pe măsură ce completați.</p></div>
+<div class="card"><p class="code">FOAIA 2</p><h3>Registrul sistemelor AI</h3><p>Model pentru cerința 01.11.02.01, cu 13 coloane și două exemple completate: un sistem clinic și un instrument administrativ.</p></div>
+</div>
+<p class="callout"><b>De reținut:</b> cerința de evidență include și instrumentele AI folosite în activitatea administrativă, inclusiv asistenții generativi pe care personalul îi folosește din proprie inițiativă.</p>
+</div></section>
+
+<section class="section band" id="descarcare"><div class="wrap">
+<div class="intro center narrow">
 <p class="kicker">Descărcare gratuită</p>
 <h2>Primiți kitul</h2>
-<p style="color:var(--muted)">Completați datele de mai jos, iar linkul de descărcare apare imediat pe această pagină.</p>
+<p>Completați datele de mai jos, iar linkul de descărcare apare imediat pe această pagină.</p>
 </div>
-<div class="card">
+<div class="formcard">
 <form id="kit-form" novalidate>
 <label>Nume și prenume<input type="text" name="nume" autocomplete="name" required></label>
 <label>Adresă de e-mail profesională<input type="email" name="email" autocomplete="email" required></label>
 <label>Unitatea sanitară<input type="text" name="unitate" autocomplete="organization" required></label>
 <label>Funcția<input type="text" name="functie" placeholder="de exemplu: responsabil managementul calității"></label>
 <label class="check"><input type="checkbox" name="acord_date" value="da" required><span>Sunt de acord cu prelucrarea datelor de mai sus pentru transmiterea kitului, conform <a href="https://www.evotrainhub.com/informatii-legale" target="_blank" rel="noopener">politicii de confidențialitate</a>.</span></label>
-<label class="check"><input type="checkbox" name="acord_informari" value="da"><span>Doresc să primesc pe e-mail informări despre cursuri și resurse EvoTrainHub. (opțional)</span></label>
+<label class="check"><input type="checkbox" name="acord_informari" value="da"><span>Doresc să primesc pe e-mail informări despre cursuri și resurse EvoTrainHub (opțional).</span></label>
 <input type="hidden" name="_subject" value="Kit ANMCS 01.11: descărcare nouă">
 <input type="hidden" name="sursa" value="Kit ANMCS 01.11">
 <p class="err" id="kit-err"></p>
@@ -116,28 +159,30 @@ footer{padding-block:28px;font-size:12px;color:#697982}
 </form>
 <div class="done" id="kit-done">
 <h3>Mulțumim. Kitul este gata.</h3>
-<p style="color:var(--muted);margin-bottom:20px">Fișierul se deschide în Excel, LibreOffice sau Google Sheets.</p>
+<p>Fișierul se deschide în Excel, LibreOffice sau Google Sheets.</p>
 <a class="button" href="Kit-ANMCS-01.11-EvoTrainHub.xlsx" download>Descărcați kitul (Excel) ↓</a>
 </div>
-<p class="note">Instrument orientativ de pregătire. Nu înlocuiește evaluarea ANMCS și nu constituie consultanță juridică.</p>
+<p class="note">Instrument orientativ de pregătire. Nu înlocuiește evaluarea ANMCS<br>și nu constituie consultanță juridică.</p>
 </div>
 </div></section>
 
 <section class="section offer"><div class="wrap">
-<p class="kicker" style="color:#7fd6cf">Pentru echipa spitalului</p>
-<h2>Sesiune online dedicată: pregătirea pentru standardul 01.11</h2>
+<div class="intro center narrow">
+<p class="kicker">Pentru echipa spitalului</p>
+<h2>Sesiune online dedicată pregătirii pentru standardul 01.11</h2>
 <p>Pentru echipa de management al calității și conducerea spitalului. Lucrăm pe situația reală a unității dumneavoastră, pornind de la autoevaluare.</p>
+</div>
 <ul>
-<li>Interpretarea celor 8 cerințe și a dovezilor pe care le poate solicita evaluatorul.</li>
+<li>Interpretarea celor opt cerințe și a dovezilor pe care le poate solicita evaluatorul.</li>
 <li>Completarea Registrului AI, inclusiv identificarea instrumentelor folosite de personal.</li>
 <li>Modele de documente: evaluarea înainte de introducerea unui sistem, supravegherea umană, raportarea erorilor, lucrul în regim degradat.</li>
 <li>Pregătirea personalului pentru utilizarea responsabilă a sistemelor AI.</li>
 </ul>
-<a class="button" href="https://www.evotrainhub.com/contact">Solicitați o propunere ↗</a>
-<div class="author"><span>Conf. univ. dr. habil. Ruxandra Boghian, Academia de Studii Economice din București · Management al calității în sănătate · Membru ASRO CT 401 Inteligență artificială</span></div>
+<div class="center"><a class="button" href="https://www.evotrainhub.com/contact">Solicitați o propunere ↗</a></div>
+<div class="author center narrow"><b>Conf. univ. dr. habil. Ruxandra Boghian</b>Academia de Studii Economice din București<br>Management al calității în sănătate · Membru ASRO CT 401 Inteligență artificială</div>
 </div></section>
 
-<footer><div class="wrap">© EvoTrainHub · Boghian Ruxandra PFA · <a href="https://www.evotrainhub.com/">evotrainhub.com</a> · Sursa cerințelor: Ediția a III-a a Standardelor ANMCS, Monitorul Oficial nr. 808 bis din 23.09.2026.</div></footer>
+<footer><div class="wrap">© EvoTrainHub · Boghian Ruxandra PFA · <a href="https://www.evotrainhub.com/">evotrainhub.com</a><br>Sursa cerințelor: Ediția a III-a a Standardelor ANMCS, Monitorul Oficial nr. 808 bis din 23.09.2026.</div></footer>
 
 <script>
 (function(){
