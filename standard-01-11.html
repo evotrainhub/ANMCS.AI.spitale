@@ -14,185 +14,328 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Ce este standardul ANMCS 01.11?","acceptedAnswer":{"@type":"Answer","text":"Este standardul din ediția a III-a a Standardelor ANMCS pentru acreditarea unităților sanitare cu paturi prin care spitalul gestionează riscurile informaționale și digitale, precum și sistemele de inteligență artificială, astfel încât activitatea clinică să poată continua în siguranță."}},
 {"@type":"Question","name":"Intră ChatGPT în registrul sistemelor AI al spitalului?","acceptedAnswer":{"@type":"Answer","text":"Cerința 01.11.02.01 se referă la sistemele AI utilizate în activitatea clinică sau administrativă. Asistenții generativi folosiți de personal în activitatea spitalului intră, așadar, în evidență, cu scopul declarat al utilizării."}},
-{"@type":"Question","name":"Trebuie spitalul să valideze tehnic algoritmii AI?","acceptedAnswer":{"@type":"Answer","text":"Standardul cere utilizarea sigură, validată, supravegheată și monitorizată a sistemelor AI. În practică, spitalul se bazează pe documentația furnizorului și verifică utilizarea în limitele scopului declarat, cu supraveghere umană și monitorizarea erorilor."}}
+{"@type":"Question","name":"Trebuie spitalul să valideze tehnic algoritmii?","acceptedAnswer":{"@type":"Answer","text":"Nu în sensul testării algoritmului. Spitalul folosește documentația furnizorului, verifică utilizarea în limitele scopului declarat și demonstrează supravegherea umană și monitorizarea erorilor."}},
+{"@type":"Question","name":"Ce legătură are standardul 01.11 cu AI Act?","acceptedAnswer":{"@type":"Answer","text":"Cerința 01.11.02.02 trimite la prevederile legale privind utilizarea AI în decizia clinică. Regulamentul european privind inteligența artificială este principalul cadru legal, alături de regimul dispozitivelor medicale și de GDPR."}},
+{"@type":"Question","name":"Un spital mic are aceleași obligații ca unul universitar?","acceptedAnswer":{"@type":"Answer","text":"Cerințele sunt aceleași, dar primul criteriu se aplică proporțional cu profilul și complexitatea activității."}}
 ]}
 </script>
 <style>
-:root{--ink:#123238;--deep:#0d2a2f;--teal:#067f83;--mint:#7fd6cf;--paper:#fffdf9;--muted:#4f6468;--line:#e1eae7;--sand:#f5f1ea;--gold:#b8863f}
+:root{--ink:#123238;--deep:#0d2a2f;--teal:#067f83;--mint:#7fd6cf;--paper:#fffdf9;--muted:#4f6468;--line:#e1eae7;--sand:#f5f1ea;--gold:#b8863f;--gold2:#e6c27a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.85 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}
+h1,h2,h3,h4,p{margin:0}
 a{color:var(--teal)}
-.wrap{max-width:1160px;margin:auto;padding-inline:6%}
-.top{background:var(--deep)}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px;flex-wrap:wrap}
+.wrap{max-width:1120px;margin:auto;padding-inline:6%}
+.narrow{max-width:820px;margin-inline:auto}
+.center{text-align:center}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:50}
+.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:24px;gap:16px;flex-wrap:wrap}
 .brand{font-size:23px;font-weight:600;letter-spacing:-1px;color:#fff;text-decoration:none}
 .brand span{color:var(--mint)}
-.top nav{display:flex;gap:24px}
+.top nav{display:flex;gap:26px}
 .top nav a{font-size:15px;color:#cfe6e3;text-decoration:none}
-.hero{background:radial-gradient(ellipse at 85% 0%,#0f6f70 0%,transparent 55%),var(--deep);color:#fff;padding:70px 0 90px}
-.crumb{font-size:14px;color:#9fc0bc}
-.crumb a{color:#cfe6e3}
-.hero h1{font:400 clamp(34px,4.4vw,54px)/1.15 Georgia,serif;letter-spacing:-.8px;margin-top:22px;max-width:900px}
+.top nav a:hover{color:#fff}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% -10%,#117a7b 0%,transparent 60%),radial-gradient(ellipse at 100% 100%,#1c4a50 0%,transparent 45%),var(--deep);padding:150px 0 140px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid #ffffff33;border-radius:40px;font-size:14px;color:#d7ecea;background:#ffffff0d}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.hero h1{font:400 clamp(38px,5.2vw,66px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-1px;margin:30px auto 0;max-width:920px}
 .hero h1 em{color:var(--mint)}
-.hero .lead{font-size:20px;color:#cfe3e1;margin-top:24px;max-width:760px}
-.meta{margin-top:30px;font-size:14px;color:#9fc0bc}
-.layout{display:grid;grid-template-columns:260px 1fr;gap:64px;padding-block:80px}
-.toc{position:sticky;top:24px;align-self:start;font-size:15px}
-.toc b{display:block;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
-.toc a{display:block;padding:7px 0 7px 14px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none;line-height:1.5}
-.toc a:hover{color:var(--teal);border-color:var(--teal)}
-article{max-width:780px}
-article h2{font:400 clamp(28px,3vw,36px)/1.3 Georgia,serif;margin:64px 0 20px;scroll-margin-top:24px}
-article h2:first-child{margin-top:0}
-article h3{font:400 24px/1.35 Georgia,serif;margin:40px 0 12px}
-article p{margin:0 0 18px;color:#2d4a50}
-article ul{margin:0 0 20px;padding-left:24px;color:#2d4a50}
-article li{margin-bottom:8px}
-article li::marker{color:var(--teal)}
-.req{border:1px solid var(--line);border-radius:16px;background:#fff;padding:30px 32px;margin:26px 0}
-.req .code{display:inline-block;font-size:13px;font-weight:600;letter-spacing:1px;color:#fff;background:var(--teal);padding:4px 12px;border-radius:20px}
-.req blockquote{margin:16px 0 18px;padding:0 0 0 18px;border-left:3px solid var(--gold);font:italic 18px/1.7 Georgia,serif;color:var(--ink)}
-.req h4{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:18px 0 8px}
-.req ul{margin-bottom:0}
-.alert{background:#fff7ec;border:1px solid #f1dfc4;border-radius:14px;padding:24px 28px;margin:26px 0;color:#5b4a35}
+.hero .lead{font-size:21px;line-height:1.75;color:#cfe3e1;margin:30px auto 0;max-width:700px}
+.byline{display:inline-flex;align-items:center;gap:16px;margin-top:44px;padding:12px 22px 12px 12px;border-radius:60px;background:#ffffff10;border:1px solid #ffffff22;text-align:left}
+.byline img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#1c4a50}
+.byline b{display:block;font:400 16px Georgia,serif;color:#fff}
+.byline span{font-size:13px;color:#a9c8c4}
+.ecg{position:absolute;left:0;right:0;bottom:8px;width:100%;height:80px;opacity:.4}
+.ecg path{fill:none;stroke:var(--mint);stroke-width:2;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:2400}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-2400}}
+.chapters{position:sticky;top:0;z-index:20;background:#fffdf9ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chapters .wrap{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-block:14px}
+.chapters a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 16px;border-radius:30px;transition:.2s}
+.chapters a:hover,.chapters a.on{background:#e3f1ee;color:var(--teal)}
+.section{padding-block:110px;scroll-margin-top:60px}
+.kicker{display:inline-block;font-size:14px;letter-spacing:2.2px;text-transform:uppercase;font-weight:600;padding:10px 24px;border-radius:30px;background:var(--teal);color:#fff;margin-bottom:26px;box-shadow:0 8px 20px #067f8333}
+h2{font:400 clamp(34px,4vw,50px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.6px}
+.intro h2:after,.cta h2:after{content:"";display:block;width:70px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:26px auto 0}
+.sub{color:var(--muted);font-size:20px;line-height:1.75;margin-top:26px}
+.intro{margin-bottom:64px}
+.band{background:var(--sand);border-block:1px solid #ebe5dc}
+.statement{position:relative;max-width:900px;margin:0 auto 56px;padding:64px 60px 56px;background:#fff;border-radius:22px;box-shadow:0 24px 60px #123c4214;text-align:center}
+.statement:before{content:"\201C";position:absolute;top:-4px;left:50%;transform:translateX(-50%);font:400 120px/1 Georgia,serif;color:var(--gold2)}
+.statement .tag{display:block;font-size:13px;font-weight:600;letter-spacing:1.6px;color:var(--teal);margin-bottom:18px}
+.statement p{font:italic 400 clamp(22px,2.4vw,28px)/1.55 Georgia,serif;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tri{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px 30px;text-align:center}
+.tri .ic{width:62px;height:62px;border-radius:50%;background:#e8f4f2;display:grid;place-items:center;margin:0 auto 20px}
+.tri svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tri h3{font:400 24px/1.3 Georgia,serif;margin-bottom:10px}
+.tri p{color:var(--muted);font-size:17px}
+.crit-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.crit{display:block;text-decoration:none;color:#fff;border-radius:22px;padding:44px 42px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.crit:hover{transform:translateY(-6px);box-shadow:0 26px 60px #0d2a2f40}
+.crit.c1{background:linear-gradient(145deg,#0f5e60,#0d2a2f)}
+.crit.c2{background:linear-gradient(145deg,#1a6a6c,#123238)}
+.crit .big{position:absolute;right:24px;top:6px;font:400 130px/1 Georgia,serif;color:#ffffff14}
+.crit .code{font-size:13px;letter-spacing:1.8px;font-weight:600;color:var(--mint)}
+.crit h3{font:400 30px/1.3 Georgia,serif;margin:14px 0;max-width:80%}
+.crit p{color:#c3dad7;font-size:17px}
+.crit .count{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;font-weight:600;color:#fff;padding:8px 16px;border-radius:30px;background:#ffffff1a}
+.chapter-head{display:flex;align-items:center;gap:26px;max-width:960px;margin:0 auto 46px}
+.chapter-head .num{flex-shrink:0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:400 38px Georgia,serif;color:#fff;background:linear-gradient(145deg,#d9ad5f,#9c6d26);box-shadow:0 14px 30px #b8863f55}
+.chapter-head small{display:block;font-size:13px;letter-spacing:1.8px;font-weight:600;color:var(--teal);text-transform:uppercase}
+.chapter-head h2{font-size:clamp(28px,3.2vw,40px)}
+.chapter-head p{color:var(--muted);margin-top:8px;font-size:17px}
+.reqs{max-width:960px;margin:auto;display:grid;gap:26px}
+.req{display:grid;grid-template-columns:150px 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:box-shadow .3s,transform .3s}
+.req:hover{box-shadow:0 22px 50px #123c4214;transform:translateY(-3px)}
+.req .side{background:linear-gradient(180deg,#e8f4f2,#f6fbfa);padding:32px 20px;text-align:center;border-right:1px solid var(--line)}
+.req .side b{display:block;font:400 42px/1 Georgia,serif;color:var(--teal)}
+.req .side span{display:block;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.8px;color:var(--muted)}
+.req .main{padding:34px 38px}
+.req .main h3{font:400 25px/1.35 Georgia,serif;margin-bottom:16px}
+.req .quote{padding:18px 22px;border-left:3px solid var(--gold);background:#fbf7f0;border-radius:0 12px 12px 0;font:italic 17px/1.7 Georgia,serif;color:#3a4f53}
+.req h4{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);margin:24px 0 10px}
+.ev{list-style:none;padding:0;margin:0}
+.ev li{display:flex;gap:12px;padding:6px 0;font-size:17px;color:#2d4a50}
+.ev svg{width:22px;height:22px;flex-shrink:0;margin-top:4px;stroke:var(--teal);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.alert{display:flex;gap:22px;align-items:flex-start;padding:30px 34px;border-radius:18px;background:#fff7ec;border:1px solid #f1dfc4;font-size:18px;color:#5b4a35}
 .alert b{color:#3d2f1e}
-.cta{background:var(--deep);color:#fff;border-radius:20px;padding:44px 42px;margin:56px 0}
-.cta h3{font:400 28px/1.3 Georgia,serif;margin:0 0 12px}
-.cta p{color:#c3dad7}
-.cta .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
-.button{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);padding:15px 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none}
-.button.alt{background:transparent;color:#fff;border:1px solid #ffffff66}
-.author{display:flex;gap:22px;align-items:center;background:var(--sand);border-radius:18px;padding:28px 30px;margin-top:56px;font-size:15px;color:var(--muted)}
-.author b{display:block;font:400 20px Georgia,serif;color:var(--ink)}
-.src{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:40px}
+.alert .ic{width:52px;height:52px;border-radius:14px;background:#fde9cc;display:grid;place-items:center;flex-shrink:0}
+.alert svg{width:26px;height:26px;stroke:#b5762e;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cta{position:relative;overflow:hidden;background:var(--deep);color:#fff;text-align:center;padding:100px 0}
+.cta h2{color:#fff}
+.cta .sub{color:#c3dad7}
+.btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:40px}
+.button{display:inline-flex;align-items:center;gap:8px;padding:18px 30px;border-radius:10px;font:600 17px Arial,sans-serif;text-decoration:none;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.button.light{background:#fff;color:var(--ink)}
+.button.ghost{border:1px solid #ffffff66;color:#fff}
+.button.ghost:hover{background:#ffffff14}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin:auto}
+.mi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px}
+.mi .x{width:44px;height:44px;border-radius:12px;background:#fbe7e2;display:grid;place-items:center;margin-bottom:18px}
+.mi .x svg{width:20px;height:20px;stroke:#b4472f;stroke-width:2.6;fill:none;stroke-linecap:round}
+.mi h3{font:400 22px/1.35 Georgia,serif;margin-bottom:10px}
+.mi p{color:var(--muted);font-size:17px}
+.mi.wide{grid-column:1/-1}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;max-width:1080px;margin:auto}
+.steps:before{content:"";position:absolute;top:38px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.step{text-align:center;position:relative}
+.step .n{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font:400 30px Georgia,serif;color:#fff;background:linear-gradient(145deg,#d9ad5f,#9c6d26);box-shadow:0 12px 26px #b8863f50;position:relative}
+.step p{font-size:16px;line-height:1.65;color:#2d4a50}
+.faq{max-width:860px;margin:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 30px;margin-bottom:14px;transition:box-shadow .3s}
+.faq details[open]{box-shadow:0 16px 40px #123c4210}
+.faq summary{font:400 22px/1.4 Georgia,serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex-shrink:0;width:36px;height:36px;border-radius:50%;background:#e3f1ee;color:var(--teal);display:grid;place-items:center;font:400 24px/1 Arial,sans-serif;transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:16px;font-size:17px}
+.author{display:grid;grid-template-columns:180px 1fr;gap:44px;align-items:center;max-width:900px;margin:auto;background:#fff;border-radius:22px;padding:44px 48px;box-shadow:0 20px 50px #123c4212}
+.author img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid var(--sand);background:#e8f4f2}
+.author small{font-size:13px;letter-spacing:1.8px;font-weight:600;color:var(--teal);text-transform:uppercase}
+.author h3{font:400 28px Georgia,serif;margin:6px 0 10px}
+.author p{color:var(--muted);font-size:17px}
+.src{max-width:900px;margin:40px auto 0;font-size:14px;line-height:1.75;color:#7a8a8e;text-align:center}
 footer{padding-block:40px;font-size:14px;color:#7a8a8e;text-align:center;border-top:1px solid var(--line)}
-@media(max-width:900px){.layout{grid-template-columns:1fr;gap:30px;padding-block:50px}.toc{position:static}.req{padding:24px 20px}.cta{padding:32px 24px}}
+.reveal{opacity:0;translate:0 30px;transition:opacity .8s ease,translate .8s ease,transform .3s,box-shadow .3s}
+.reveal.on{opacity:1;translate:0 0}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:900px){
+  .trio,.crit-grid,.mist{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:26px;max-width:440px}
+  .steps:before{top:0;bottom:0;left:37px;right:auto;width:2px;height:auto;background:linear-gradient(var(--gold),var(--gold2))}
+  .step{display:flex;gap:22px;align-items:center;text-align:left}
+  .step .n{margin:0;flex-shrink:0}
+  .author{grid-template-columns:1fr;text-align:center;padding:36px 26px}
+  .author img{margin:auto}
+}
+@media(max-width:680px){
+  body{font-size:17px}
+  .section{padding-block:72px}
+  .hero{padding:120px 0 110px}
+  .statement{padding:52px 24px 40px}
+  .req{grid-template-columns:1fr}
+  .req .side{border-right:0;border-bottom:1px solid var(--line);padding:16px;display:flex;align-items:center;justify-content:center;gap:14px}
+  .req .side span{margin:0}
+  .req .main{padding:26px 22px}
+  .chapter-head{flex-direction:column;text-align:center}
+  .crit{padding:36px 28px}
+  .alert{flex-direction:column}
+  .chapters .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+  .chapters a{white-space:nowrap}
+  .top nav a:first-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}.ecg path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <header class="top"><div class="wrap"><a class="brand" href="https://www.evotrainhub.com/">Evo<span>TrainHub</span></a><nav><a href="./">Kit gratuit</a><a href="curs.html">Curs 4 februarie</a></nav></div></header>
 
-<section class="hero"><div class="wrap">
-<p class="crumb"><a href="./">Standardul 01.11</a> · Ghid</p>
+<section class="hero">
+<svg class="ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H380 L400 70 L415 40 L430 95 L450 10 L470 110 L488 70 H760 L780 70 L795 45 L810 92 L830 15 L850 108 L868 70 H1140 L1160 70 L1175 42 L1190 94 L1210 12 L1230 110 L1248 70 H1600"/></svg>
+<div class="wrap">
+<span class="pill"><i></i>Ghid practic · Ediția a III-a a standardelor ANMCS</span>
 <h1>Standardul ANMCS 01.11 explicat: <em>riscuri digitale și inteligență artificială</em> în spital</h1>
-<p class="lead">Ediția a III-a a standardelor de acreditare introduce, pentru prima dată, cerințe privind sistemele de inteligență artificială. Ghidul explică fiecare cerință, ce dovezi poate pregăti spitalul și unde apar cele mai frecvente goluri.</p>
-<p class="meta">Actualizat: 12 decembrie 2026 · Timp de citire: 9 minute</p>
+<p class="lead">Ce cer cele 8 cerințe, ce dovezi poate pregăti spitalul și unde apar cele mai frecvente goluri înainte de evaluare.</p>
+<div class="byline"><img src="https://evotrainhub.github.io/test-evaluare/ruxandra-boghian.jpg" alt=""><div><b>Conf. univ. dr. habil. Ruxandra Boghian</b><span>Actualizat 12 decembrie 2026 · 9 minute de citit</span></div></div>
+</div>
+</section>
+
+<nav class="chapters" aria-label="Capitole"><div class="wrap">
+<a href="#ce-este">Ce este</a><a href="#criterii">Criteriile</a><a href="#digital">Riscuri digitale</a><a href="#ai">Inteligență artificială</a><a href="#greseli">Greșeli frecvente</a><a href="#pasi">Primii pași</a><a href="#intrebari">Întrebări</a>
+</div></nav>
+
+<section class="section" id="ce-este"><div class="wrap">
+<div class="intro center narrow reveal">
+<p class="kicker">Pe scurt</p>
+<h2>Ce este standardul 01.11</h2>
+<p class="sub">Aprobat prin Ordinul președintelui ANMCS nr. 139/2026 și publicat în Monitorul Oficial nr. 808 bis din 23 septembrie 2026. Se aplică spitalelor publice și private.</p>
+</div>
+<div class="statement reveal"><span class="tag">ENUNȚUL STANDARDULUI 01.11</span><p>Unitatea sanitară gestionează riscurile informaționale și digitale, precum și sistemele de inteligență artificială astfel încât activitatea clinică să poată continua în siguranță.</p></div>
+<div class="trio">
+<div class="tri reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M4 14h16M10 4v16"/></svg></div><h3>Ce folosește spitalul</h3><p>Evidența sistemelor digitale și a celor de inteligență artificială, cu scopul fiecăruia.</p></div>
+<div class="tri reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>Cine răspunde</h3><p>Responsabili numiți și supraveghere umană a deciziilor în care intervine AI.</p></div>
+<div class="tri reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Ce se întâmplă când greșește</h3><p>Raportarea erorilor, lucrul în regim degradat și alternative pentru pacienți.</p></div>
+</div>
 </div></section>
 
-<div class="wrap layout">
-<nav class="toc" aria-label="Cuprins">
-<b>Cuprins</b>
-<a href="#ce-este">Ce este standardul 01.11</a>
-<a href="#structura">Structura: 2 criterii, 8 cerințe</a>
-<a href="#digital">Criteriul 01.11.01: riscuri digitale</a>
-<a href="#ai">Criteriul 01.11.02: inteligență artificială</a>
-<a href="#greseli">Greșeli frecvente</a>
-<a href="#pasi">Primii 5 pași</a>
-<a href="#intrebari">Întrebări frecvente</a>
-</nav>
-
-<article>
-<h2 id="ce-este">Ce este standardul 01.11</h2>
-<p>Ediția a III-a a Standardelor ANMCS pentru acreditarea unităților sanitare cu paturi a fost aprobată prin Ordinul președintelui ANMCS nr. 139 din 22 septembrie 2026 și publicată în Monitorul Oficial nr. 808 bis din 23 septembrie 2026. Se aplică spitalelor publice și private.</p>
-<p>Standardul 01.11 face parte din prima referință, privind managementul strategic și organizațional. Enunțul lui este:</p>
-<div class="req"><span class="code">01.11 · Standard</span><blockquote>Unitatea sanitară gestionează riscurile informaționale și digitale, precum și sistemele de inteligență artificială astfel încât activitatea clinică să poată continua în siguranță.</blockquote></div>
-<p>Accentul nu cade pe tehnologie, ci pe <b>continuitatea și siguranța actului medical</b>. Standardul nu cere spitalului să devină expert în algoritmi. Cere să știe ce sisteme folosește, cine răspunde de ele și ce se întâmplă atunci când un sistem greșește sau nu funcționează.</p>
-
-<h2 id="structura">Structura: 2 criterii, 8 cerințe</h2>
-<ul>
-<li><b>Criteriul 01.11.01</b> privește riscurile sistemelor informaționale și digitale, „proporțional cu profilul și complexitatea activității”. Are 5 cerințe.</li>
-<li><b>Criteriul 01.11.02</b> privește utilizarea „sigură, validată, supravegheată și monitorizată” a sistemelor de inteligență artificială. Are 3 cerințe.</li>
-</ul>
-<p>Proporționalitatea din primul criteriu contează: un spital mic, cu puține sisteme digitale, nu este așteptat să aibă documentația unui spital universitar.</p>
-
-<h2 id="digital">Criteriul 01.11.01: riscuri informaționale și digitale</h2>
-
-<div class="req"><span class="code">01.11.01.01</span>
-<blockquote>Unitatea sanitară inventariază sistemele digitale utilizate în îngrijire (monitorizare la distanță, aplicații, consultații virtuale) și stabilește responsabilitățile privind utilizarea acestora.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>Inventarul actualizat al sistemelor digitale folosite în îngrijire.</li><li>Decizia de numire a responsabililor și atribuțiile trecute în fișele de post.</li></ul></div>
-
-<div class="req"><span class="code">01.11.01.02</span>
-<blockquote>Înainte de introducerea unui sistem digital utilizat în îngrijire, unitatea sanitară evaluează necesitatea, interoperabilitatea, riscurile, impactul asupra fluxurilor de lucru și nevoile de instruire și consultă utilizatorii relevanți.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>O procedură de evaluare înainte de introducerea unui sistem nou.</li><li>Fișa de evaluare completată pentru fiecare sistem introdus.</li><li>Dovada consultării utilizatorilor, de exemplu un proces-verbal.</li></ul></div>
-
-<div class="req"><span class="code">01.11.01.03</span>
-<blockquote>Unitatea sanitară protejează informațiile, astfel încât să prevină întreruperea necontrolată a proceselor clinice.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>Politica de securitate a informației, gestiunea drepturilor de acces, copiile de siguranță.</li></ul></div>
-
-<div class="req"><span class="code">01.11.01.04</span>
-<blockquote>Unitatea sanitară asigură continuitatea sigură a îngrijirilor.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>Un plan de continuitate și o procedură de lucru în regim degradat, pe hârtie, pentru situațiile în care sistemele nu funcționează.</li><li>Dovada că planul a fost exersat.</li></ul></div>
-
-<div class="req"><span class="code">01.11.01.05</span>
-<blockquote>Unitatea sanitară evaluează impactul etic și dreptul la confidențialitate digitală, conform Regulamentului GDPR, al fiecărui sistem digital asupra pacienților.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>Evaluarea de impact asupra protecției datelor și evaluarea etică, pentru fiecare sistem relevant.</li></ul></div>
-
-<h2 id="ai">Criteriul 01.11.02: inteligență artificială</h2>
-
-<div class="req"><span class="code">01.11.02.01</span>
-<blockquote>Unitatea sanitară ține evidența sistemelor de inteligență artificială utilizate în activitatea clinică sau administrativă, cu mențiunea scopului declarat al fiecăruia, și evaluează periodic modul în care acestea influențează siguranța pacientului.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>Registrul sistemelor AI, cu scopul declarat al fiecăruia.</li><li>O analiză periodică, de exemplu anuală, a impactului asupra siguranței pacientului.</li></ul></div>
-
-<div class="alert"><b>Atenție la „activitatea administrativă”.</b> Evidența nu se limitează la sistemele clinice, cum sunt programele de analiză a imaginilor. Include și instrumentele folosite în secretariat, resurse umane sau contabilitate, inclusiv asistenții generativi pe care personalul îi folosește din proprie inițiativă.</div>
-
-<div class="req"><span class="code">01.11.02.02</span>
-<blockquote>Unitatea sanitară respectă prevederile legale care reglementează utilizarea în decizia clinică a sistemelor de inteligență artificială și menține supravegherea umană, decizia rămânând în responsabilitatea profesionistului medical.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>O procedură de supraveghere umană și o regulă scrisă că decizia clinică aparține medicului.</li><li>Dovezi de instruire a personalului care folosește sistemele AI.</li><li>Verificarea cerințelor legale aplicabile: AI Act, regimul dispozitivelor medicale, GDPR.</li></ul></div>
-
-<div class="req"><span class="code">01.11.02.03</span>
-<blockquote>Unitatea sanitară monitorizează eventualele bias-uri algoritmice și asigură alternative non-digitale pentru pacienții fără acces la tehnologie.</blockquote>
-<h4>Ce dovezi poate pregăti spitalul</h4>
-<ul><li>Un mecanism de raportare și analiză a erorilor și a rezultatelor aberante.</li><li>O alternativă non-digitală documentată, nu doar declarată.</li></ul></div>
-
-<div class="cta">
-<h3>Verificați unde se află spitalul dumneavoastră</h3>
-<p>Kitul gratuit conține autoevaluarea pe toate cele 8 cerințe și modelul de Registru al sistemelor AI, în format Excel.</p>
-<div class="btns"><a class="button" href="./">Descărcați kitul gratuit</a><a class="button alt" href="curs.html">Curs online, 4 februarie 2027</a></div>
+<section class="section band" id="criterii"><div class="wrap">
+<div class="intro center narrow reveal">
+<p class="kicker">Structura</p>
+<h2>Două criterii, opt cerințe</h2>
+<p class="sub">Primul criteriu se aplică „proporțional cu profilul și complexitatea activității”: un spital mic nu este așteptat să aibă documentația unui spital universitar.</p>
 </div>
+<div class="crit-grid">
+<a class="crit c1 reveal" href="#digital"><span class="big">01</span><span class="code">CRITERIUL 01.11.01</span><h3>Riscuri informaționale și digitale</h3><p>Inventar, evaluare înainte de introducere, protecția informațiilor, continuitate, impact etic și GDPR.</p><span class="count">5 cerințe ↓</span></a>
+<a class="crit c2 reveal" href="#ai"><span class="big">02</span><span class="code">CRITERIUL 01.11.02</span><h3>Inteligență artificială</h3><p>Utilizare sigură, validată, supravegheată și monitorizată a sistemelor AI.</p><span class="count">3 cerințe ↓</span></a>
+</div>
+</div></section>
 
-<h2 id="greseli">Greșeli frecvente</h2>
-<ul>
-<li><b>Registrul AI include doar sistemele cumpărate de spital.</b> Instrumentele folosite de personal pe conturi proprii rămân invizibile, deși sunt folosite în activitatea spitalului.</li>
-<li><b>„Validat” este interpretat ca validare tehnică.</b> Spitalul nu testează algoritmul. Se bazează pe documentația furnizorului și verifică dacă sistemul este folosit în limitele scopului declarat.</li>
-<li><b>Supravegherea umană există doar declarativ.</b> Fără o regulă scrisă și fără instruirea personalului, ea nu poate fi demonstrată la evaluare.</li>
-<li><b>Alternativa non-digitală este presupusă, nu documentată.</b> Ce se întâmplă cu pacientul care nu poate folosi o programare online sau o aplicație trebuie scris într-o procedură.</li>
-<li><b>Planul de continuitate nu a fost exersat niciodată.</b> Un plan pe care nimeni nu l-a testat nu dovedește că activitatea poate continua.</li>
-</ul>
+<section class="section" id="digital"><div class="wrap">
+<div class="chapter-head reveal"><div class="num">01</div><div><small>Criteriul 01.11.01</small><h2>Riscuri informaționale și digitale</h2><p>Cinci cerințe despre sistemele digitale folosite în îngrijire.</p></div></div>
+<div class="reqs">
+<div class="req reveal"><div class="side"><b>1</b><span>01.11.01.01</span></div><div class="main"><h3>Inventarul și responsabilii</h3>
+<div class="quote">Unitatea sanitară inventariază sistemele digitale utilizate în îngrijire (monitorizare la distanță, aplicații, consultații virtuale) și stabilește responsabilitățile privind utilizarea acestora.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Inventarul actualizat al sistemelor digitale folosite în îngrijire.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Decizia de numire a responsabililor și atribuțiile din fișele de post.</li></ul></div></div>
+<div class="req reveal"><div class="side"><b>2</b><span>01.11.01.02</span></div><div class="main"><h3>Evaluarea înainte de introducere</h3>
+<div class="quote">Înainte de introducerea unui sistem digital utilizat în îngrijire, unitatea sanitară evaluează necesitatea, interoperabilitatea, riscurile, impactul asupra fluxurilor de lucru și nevoile de instruire și consultă utilizatorii relevanți.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Procedura de evaluare înainte de introducerea unui sistem nou.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Fișa de evaluare completată pentru fiecare sistem introdus.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Dovada consultării utilizatorilor, de exemplu un proces-verbal.</li></ul></div></div>
+<div class="req reveal"><div class="side"><b>3</b><span>01.11.01.03</span></div><div class="main"><h3>Protecția informațiilor</h3>
+<div class="quote">Unitatea sanitară protejează informațiile, astfel încât să prevină întreruperea necontrolată a proceselor clinice.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Politica de securitate a informației.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Gestiunea drepturilor de acces și copiile de siguranță.</li></ul></div></div>
+<div class="req reveal"><div class="side"><b>4</b><span>01.11.01.04</span></div><div class="main"><h3>Continuitatea îngrijirilor</h3>
+<div class="quote">Unitatea sanitară asigură continuitatea sigură a îngrijirilor.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Planul de continuitate și procedura de lucru în regim degradat, pe hârtie.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Dovada că planul a fost exersat.</li></ul></div></div>
+<div class="req reveal"><div class="side"><b>5</b><span>01.11.01.05</span></div><div class="main"><h3>Impactul etic și confidențialitatea</h3>
+<div class="quote">Unitatea sanitară evaluează impactul etic și dreptul la confidențialitate digitală, conform Regulamentului GDPR, al fiecărui sistem digital asupra pacienților.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Evaluarea de impact asupra protecției datelor și evaluarea etică, pentru fiecare sistem relevant.</li></ul></div></div>
+</div>
+</div></section>
 
-<h2 id="pasi">Primii 5 pași</h2>
-<ol>
-<li>Numiți un responsabil pentru sistemele digitale și AI.</li>
-<li>Faceți inventarul, inclusiv o întrebare directă către secții: ce instrumente AI folosiți?</li>
-<li>Completați Registrul AI, cu scopul declarat al fiecărui sistem.</li>
-<li>Scrieți regula de supraveghere umană și procedura de lucru în regim degradat.</li>
-<li>Instruiți personalul care folosește sistemele și păstrați dovezile.</li>
-</ol>
+<section class="section band" id="ai"><div class="wrap">
+<div class="chapter-head reveal"><div class="num">02</div><div><small>Criteriul 01.11.02</small><h2>Inteligență artificială</h2><p>Trei cerințe pentru utilizarea sigură, validată, supravegheată și monitorizată a sistemelor AI.</p></div></div>
+<div class="reqs">
+<div class="req reveal"><div class="side"><b>6</b><span>01.11.02.01</span></div><div class="main"><h3>Registrul sistemelor AI</h3>
+<div class="quote">Unitatea sanitară ține evidența sistemelor de inteligență artificială utilizate în activitatea clinică sau administrativă, cu menționarea scopului declarat al fiecăruia, și evaluează periodic modul în care acestea influențează siguranța pacientului.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Registrul sistemelor AI, cu scopul declarat al fiecăruia.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Analiza periodică, de exemplu anuală, a impactului asupra siguranței pacientului.</li></ul></div></div>
+<div class="alert reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><p><b>Atenție la „activitatea administrativă”.</b> Evidența nu se limitează la sistemele clinice, cum sunt programele de analiză a imaginilor. Include și instrumentele folosite în secretariat, resurse umane sau contabilitate, inclusiv asistenții generativi pe care personalul îi folosește din proprie inițiativă.</p></div>
+<div class="req reveal"><div class="side"><b>7</b><span>01.11.02.02</span></div><div class="main"><h3>Supravegherea umană și cadrul legal</h3>
+<div class="quote">Unitatea sanitară respectă prevederile legale care reglementează utilizarea în decizia clinică a sistemelor de inteligență artificială și menține supravegherea umană, decizia rămânând în responsabilitatea profesionistului medical.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Procedura de supraveghere umană și regula scrisă că decizia clinică aparține medicului.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Dovezi de instruire a personalului care folosește sistemele AI.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Verificarea cerințelor legale aplicabile: AI Act, regimul dispozitivelor medicale, GDPR.</li></ul></div></div>
+<div class="req reveal"><div class="side"><b>8</b><span>01.11.02.03</span></div><div class="main"><h3>Bias-urile și alternativele non-digitale</h3>
+<div class="quote">Unitatea sanitară monitorizează eventualele bias-uri algoritmice și asigură alternative non-digitale pentru pacienții fără acces la tehnologie.</div>
+<h4>Dovezi pe care le poate pregăti spitalul</h4>
+<ul class="ev"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Mecanismul de raportare și analiză a erorilor și a rezultatelor aberante.</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Alternativa non-digitală documentată într-o procedură, nu doar declarată.</li></ul></div></div>
+</div>
+</div></section>
 
-<h2 id="intrebari">Întrebări frecvente</h2>
-<h3>Intră ChatGPT în registrul sistemelor AI al spitalului?</h3>
-<p>Cerința 01.11.02.01 se referă la sistemele AI utilizate în activitatea clinică sau administrativă. Asistenții generativi folosiți de personal în activitatea spitalului intră, așadar, în evidență, cu scopul declarat al utilizării.</p>
-<h3>Trebuie spitalul să valideze tehnic algoritmii?</h3>
-<p>Nu în sensul testării algoritmului. Spitalul folosește documentația furnizorului, verifică utilizarea în limitele scopului declarat și demonstrează supravegherea umană și monitorizarea erorilor.</p>
-<h3>Ce legătură are standardul cu AI Act?</h3>
-<p>Cerința 01.11.02.02 trimite la prevederile legale privind utilizarea AI în decizia clinică. Regulamentul european privind inteligența artificială este principalul cadru legal, alături de regimul dispozitivelor medicale și de GDPR.</p>
+<section class="cta"><div class="wrap narrow">
+<p class="kicker" style="background:#ffffff1a;box-shadow:none">Resursă gratuită</p>
+<h2>Verificați unde se află spitalul dumneavoastră</h2>
+<p class="sub">Autoevaluare pe toate cele 8 cerințe și model de Registru al sistemelor AI, în format Excel.</p>
+<div class="btns"><a class="button light" href="./">Descărcați kitul gratuit</a><a class="button ghost" href="curs.html">Curs online, 4 februarie 2027</a></div>
+</div></section>
 
-<div class="author"><div><b>Conf. univ. dr. habil. Ruxandra Boghian</b>Doctor în management sanitar, Academia de Studii Economice din București. Membru ASRO CT 56 Sisteme de management al calității și ASRO CT 401 Inteligență artificială.</div></div>
+<section class="section" id="greseli"><div class="wrap">
+<div class="intro center narrow reveal">
+<p class="kicker">De evitat</p>
+<h2>Greșeli frecvente</h2>
+</div>
+<div class="mist">
+<div class="mi reveal"><div class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Registrul include doar sistemele cumpărate</h3><p>Instrumentele folosite de personal pe conturi proprii rămân invizibile, deși sunt folosite în activitatea spitalului.</p></div>
+<div class="mi reveal"><div class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>„Validat” este înțeles ca validare tehnică</h3><p>Spitalul nu testează algoritmul. Se bazează pe documentația furnizorului și verifică folosirea în limitele scopului declarat.</p></div>
+<div class="mi reveal"><div class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Supravegherea umană există doar declarativ</h3><p>Fără o regulă scrisă și fără instruirea personalului, ea nu poate fi demonstrată la evaluare.</p></div>
+<div class="mi reveal"><div class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Alternativa non-digitală este presupusă</h3><p>Ce se întâmplă cu pacientul care nu poate folosi o programare online sau o aplicație trebuie scris într-o procedură.</p></div>
+<div class="mi wide reveal"><div class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Planul de continuitate nu a fost exersat niciodată</h3><p>Un plan pe care nimeni nu l-a testat nu dovedește că activitatea clinică poate continua atunci când sistemele nu funcționează.</p></div>
+</div>
+</div></section>
 
+<section class="section band" id="pasi"><div class="wrap">
+<div class="intro center narrow reveal">
+<p class="kicker">De unde începeți</p>
+<h2>Primii 5 pași</h2>
+</div>
+<div class="steps">
+<div class="step reveal"><div class="n">1</div><p>Numiți un responsabil pentru sistemele digitale și AI.</p></div>
+<div class="step reveal"><div class="n">2</div><p>Faceți inventarul, întrebând direct fiecare secție ce instrumente AI folosește.</p></div>
+<div class="step reveal"><div class="n">3</div><p>Completați Registrul AI, cu scopul declarat al fiecărui sistem.</p></div>
+<div class="step reveal"><div class="n">4</div><p>Scrieți regula de supraveghere umană și procedura de lucru în regim degradat.</p></div>
+<div class="step reveal"><div class="n">5</div><p>Instruiți personalul care folosește sistemele și păstrați dovezile.</p></div>
+</div>
+</div></section>
+
+<section class="section" id="intrebari"><div class="wrap">
+<div class="intro center narrow reveal">
+<p class="kicker">Întrebări frecvente</p>
+<h2>Ce ne întreabă spitalele</h2>
+</div>
+<div class="faq reveal">
+<details open><summary>Intră ChatGPT în registrul sistemelor AI al spitalului?</summary><p>Cerința 01.11.02.01 se referă la sistemele AI utilizate în activitatea clinică sau administrativă. Asistenții generativi folosiți de personal în activitatea spitalului intră, așadar, în evidență, cu scopul declarat al utilizării.</p></details>
+<details><summary>Trebuie spitalul să valideze tehnic algoritmii?</summary><p>Nu în sensul testării algoritmului. Spitalul folosește documentația furnizorului, verifică utilizarea în limitele scopului declarat și demonstrează supravegherea umană și monitorizarea erorilor.</p></details>
+<details><summary>Ce legătură are standardul cu AI Act?</summary><p>Cerința 01.11.02.02 trimite la prevederile legale privind utilizarea AI în decizia clinică. Regulamentul european privind inteligența artificială este principalul cadru legal, alături de regimul dispozitivelor medicale și de GDPR.</p></details>
+<details><summary>Un spital mic are aceleași obligații ca unul universitar?</summary><p>Cerințele sunt aceleași, dar primul criteriu se aplică proporțional cu profilul și complexitatea activității. Volumul documentației trebuie să corespundă sistemelor pe care spitalul le folosește efectiv.</p></details>
+</div>
+</div></section>
+
+<section class="section band"><div class="wrap">
+<div class="author reveal">
+<img src="https://evotrainhub.github.io/test-evaluare/ruxandra-boghian.jpg" alt="Ruxandra Boghian">
+<div><small>Despre autor</small><h3>Conf. univ. dr. habil. Ruxandra Boghian</h3><p>Doctor în management sanitar, Academia de Studii Economice din București, unde predă managementul calității în sistemul sanitar. Membru al comitetelor tehnice ASRO CT 56 Sisteme de management al calității și ASRO CT 401 Inteligență artificială.</p></div>
+</div>
 <p class="src">Sursa cerințelor: Ediția a III-a a Standardelor ANMCS pentru acreditarea unităților sanitare cu paturi, Ordinul președintelui ANMCS nr. 139/2026, Monitorul Oficial nr. 808 bis din 23.09.2026. Dovezile enumerate sunt orientative și nu reprezintă lista oficială a evaluatorilor. Ghidul nu constituie consultanță juridică.</p>
-</article>
-</div>
+</div></section>
 
-<footer><div class="wrap">© EvoTrainHub · Boghian Ruxandra PFA · <a href="https://www.evotrainhub.com/">evotrainhub.com</a></div></footer>
+<footer><div class="wrap">© EvoTrainHub · Boghian Ruxandra PFA · <a href="https://www.evotrainhub.com/">evotrainhub.com</a> · <a href="./">Kit gratuit</a> · <a href="curs.html">Curs 4 februarie 2027</a></div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.1});
+    els.forEach(function(el){io.observe(el);});
+  } else els.forEach(function(el){el.classList.add('on');});
+  var bar=document.getElementById('progress'),links=document.querySelectorAll('.chapters a'),secs=[];
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)secs.push([a,s]);});
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    var cur=null;secs.forEach(function(p){if(p[1].getBoundingClientRect().top<140)cur=p[0];});
+    links.forEach(function(a){a.classList.toggle('on',a===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
 </body>
 </html>
